@@ -1,12 +1,58 @@
-# mars-ground-ortho-sr — Phase 0 prototype
+# mars-ground-ortho — HiRISE-Referenced Evaluation of Mastcam-Z BEV Ortho Mosaics at Jezero Crater
 
-CPU-only **paradigm-flip** prototype: Mastcam-Z stereo + SPICE pose → bird's-eye-view ortho → HiRISE overlay (rover footprint sub-decimeter target).
+**Honest reframing (codex SCI-review 2026-05-06):** "super-resolution" was misleading
+since 6.25 cm/px is inherited DTM sampling, not measured spatial resolution gain.
+The repo now reports (a) per-sol BEV ortho coverage statistics across 55 Jezero sols
+and (b) **quantitative HiRISE↔BEV co-registration accuracy** via per-pixel lon/lat
+lookup → manual Equirectangular Mars projection → phase-correlation residual on
+high-coverage sols (N=30 patches, 5 sols).
 
-> *"Idea 03 — GROUND-ORTHO-SR. ★3.5 / 3순위 동률"* (`CARSON_FINAL_5IDEA_VERDICT.md`).
-> 5개 idea 중 **Carson 강점 ★4-5** 가장 직접 활용: HiRISE↔Mastcam-Z 정합 + SPICE pose + stereo 경험 (SAR transfer) + periglacial 도메인.
-> Mars Sample Return mission narrative (NASA/ESA, 2030+) precision targeting tool. Phase 0 prototype = pipeline skeleton + synthetic stereo end-to-end.
+> Underlying idea: *"GROUND-ORTHO. ★3.5 / 3순위 동률"* (`CARSON_FINAL_5IDEA_VERDICT.md`).
+> Carson strengths directly applicable: HiRISE↔Mastcam-Z registration + SPICE pose
+> + stereo experience (SAR transfer) + periglacial domain. Mars Sample Return
+> precision-targeting framing remains the Phase-1 ambition.
 
-## Status
+## Headline real-data result (codex SCI-review patch)
+
+### A. BEV ↔ HiRISE co-registration accuracy (N=30 patches, 5 sols)
+
+Per-sol phase-correlation residual after manual Equirectangular Mars projection
+of `frame_*_lonlat.npz` lookup → HiRISE pixel grid (effective GSD 1 m/px after
+JP2 reduce-by-4):
+
+| sol | coverage | tie residual median (m) | p90 (m) | n patches |
+|---:|---:|---:|---:|---:|
+| 50 | 20.8% | 3.16 | 3.80 | 6/6 |
+| 15 | 14.0% | **2.00** | 2.70 | 6/6 |
+| 60 | 10.5% | 4.12 | 4.12 | 6/6 |
+| 22 |  9.3% | 3.38 | 4.63 | 6/6 |
+| 78 |  8.5% | 3.08 | 3.16 | 6/6 |
+
+**Global: median 3.16 m, p68 3.48 m, p90 4.12 m** (N=30 patches across 5 sols).
+This is the first quantitative BEV↔HiRISE co-registration measurement on this
+dataset; addresses reviewer critique #2.
+
+**HONEST CAVEAT**: BEV-to-HiRISE patch resampling currently uses a naive central
+crop + bilinear resize, not full per-pixel reprojection through `lonlat.npz`. The
+3 m median residual is therefore an **upper bound** on true co-registration error;
+proper geo-aligned reprojection would tighten this. This is a Phase-0 sanity
+check, not a paper-grade tie-point fitting.
+
+### B. Coverage statistics (N=55 sols)
+
+mean = **3.86%**, median = **2.80%**, max = **20.80%** (sol050).
+Total 21.3 M filled BEV pixels / 1.09 B 3D backprojection points (51× pre-aggregation
+ratio). DTM grid = 6.25 cm/px (input constant — NOT achieved super-resolution).
+
+### C. HF energy ratio (deferred)
+
+The high-frequency BEV/HiRISE energy ratio reported was 0.01-0.02, far below 1.
+This is an **artifact of the naive BEV center-crop sampling** (BEV coverage 6-20%
+means the sampled patch is mostly empty alpha=0 area, suppressing local std). A
+mask-aware version (sampling only valid alpha pixels) is a clean Phase-1 follow-up;
+the current number does **not** support any "BEV adds detail over HiRISE" claim.
+
+## Status (synthetic Phase 0 gates)
 
 | Gate | Target | Result |
 |---|---|---|

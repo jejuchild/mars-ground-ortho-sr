@@ -1,0 +1,255 @@
+{
+  "title": "HiRISE-Referenced Validation of Mastcam-Z BEV Ortho Mosaics at Jezero Crater",
+  "scope": "Per-sol tie-point co-registration accuracy (BEV \u2194 HiRISE via frame_*_lonlat.npz lookup) plus HF energy ratio comparing BEV detail to HiRISE in the same corridor. Replaces the misleading 'super-resolution' framing per codex SCI-review 2026-05-06.",
+  "n_sols_evaluated": 6,
+  "n_sols_with_residuals": 5,
+  "global_tie_residual_m": {
+    "median": 3.1622776601683795,
+    "p68": 3.4814346631812194,
+    "p90": 4.123105625617661,
+    "n_total_patches": 30
+  },
+  "global_hf_energy_ratio": {
+    "median": 0.012115082156371169
+  },
+  "hirise_native_gsd_m": 0.25,
+  "hirise_effective_gsd_m": 1.0,
+  "patch_size_m": 8.0,
+  "patch_size_hirise_px": 8,
+  "per_sol": [
+    {
+      "sol": 50,
+      "coverage_pct": 20.8,
+      "n_frames_lonlat": 20,
+      "patches_attempted": 6,
+      "patches_with_residual": 6,
+      "tie_residuals_m": [
+        3.0,
+        3.1622776601683795,
+        3.605551275463989,
+        2.8284271247461903,
+        3.1622776601683795,
+        4.0
+      ],
+      "hf_energy_ratios": [
+        0.020423534238260432,
+        0.018276084637402063,
+        0.016408636863166834,
+        0.018593210233880005,
+        0.01573465962157812,
+        0.028352113211970106
+      ],
+      "phase_corr_peaks": [
+        0.30078351497650146,
+        0.33311715722084045,
+        0.3725990056991577,
+        0.2702758312225342,
+        0.2524062395095825,
+        0.30770596861839294
+      ],
+      "lon_bounds": [
+        77.45024641210853,
+        77.45186403725654
+      ],
+      "lat_bounds": [
+        18.442339792633607,
+        18.444563322223555
+      ],
+      "tie_residual_median_m": 3.1622776601683795,
+      "tie_residual_p90_m": 3.802775637731995,
+      "hf_energy_ratio_median": 0.018434647435641036,
+      "hf_energy_ratio_mean": 0.019631373134376257
+    },
+    {
+      "sol": 15,
+      "coverage_pct": 14.0,
+      "n_frames_lonlat": 25,
+      "patches_attempted": 6,
+      "patches_with_residual": 6,
+      "tie_residuals_m": [
+        2.0,
+        2.0,
+        2.23606797749979,
+        2.0,
+        2.0,
+        3.1622776601683795
+      ],
+      "hf_energy_ratios": [
+        0.005788065541042026,
+        0.00683146185663976,
+        0.006394092902945802,
+        0.008070695316210833,
+        0.008018683330811315,
+        0.008991111946853852
+      ],
+      "phase_corr_peaks": [
+        0.2673187851905823,
+        0.3348739743232727,
+        0.24829061329364777,
+        0.33087390661239624,
+        0.2945575714111328,
+        0.34487760066986084
+      ],
+      "lon_bounds": [
+        77.45083506131246,
+        77.4526430467335
+      ],
+      "lat_bounds": [
+        18.444420935277854,
+        18.446032635357167
+      ],
+      "tie_residual_median_m": 2.0,
+      "tie_residual_p90_m": 2.699172818834085,
+      "hf_energy_ratio_median": 0.007425072593725537,
+      "hf_energy_ratio_mean": 0.007349018482417265
+    },
+    {
+      "sol": 60,
+      "coverage_pct": 10.5,
+      "n_frames_lonlat": 38,
+      "patches_attempted": 6,
+      "patches_with_residual": 6,
+      "tie_residuals_m": [
+        4.123105625617661,
+        4.123105625617661,
+        3.1622776601683795,
+        4.123105625617661,
+        4.123105625617661,
+        3.605551275463989
+      ],
+      "hf_energy_ratios": [
+        0.013362534951837014,
+        0.013362534951837014,
+        0.013727534695462716,
+        0.013362534951837014,
+        0.013362534951837014,
+        0.013432579293364345
+      ],
+      "phase_corr_peaks": [
+        0.2592307925224304,
+        0.2592307925224304,
+        0.35622328519821167,
+        0.2592307925224304,
+        0.2592307925224304,
+        0.2969423532485962
+      ],
+      "lon_bounds": [
+        77.44838273540414,
+        77.45093214162092
+      ],
+      "lat_bounds": [
+        18.444372769801774,
+        18.444603920183443
+      ],
+      "tie_residual_median_m": 4.123105625617661,
+      "tie_residual_p90_m": 4.123105625617661,
+      "hf_energy_ratio_median": 0.013362534951837014,
+      "hf_energy_ratio_mean": 0.01343504229936252
+    },
+    {
+      "sol": 22,
+      "coverage_pct": 9.3,
+      "n_frames_lonlat": 24,
+      "patches_attempted": 6,
+      "patches_with_residual": 6,
+      "tie_residuals_m": [
+        2.23606797749979,
+        3.605551275463989,
+        3.605551275463989,
+        3.1622776601683795,
+        1.4142135623730951,
+        5.656854249492381
+      ],
+      "hf_energy_ratios": [
+        0.010561408396587427,
+        0.013568923593189413,
+        0.010626008019930792,
+        0.011605911373173473,
+        0.008281168902707043,
+        0.011415372654667875
+      ],
+      "phase_corr_peaks": [
+        0.33035117387771606,
+        0.27924609184265137,
+        0.27438563108444214,
+        0.37683019042015076,
+        0.3429589867591858,
+        0.31410619616508484
+      ],
+      "lon_bounds": [
+        77.45103855388817,
+        77.45520955560767
+      ],
+      "lat_bounds": [
+        18.44469739407475,
+        18.44823101824491
+      ],
+      "tie_residual_median_m": 3.3839144678161843,
+      "tie_residual_p90_m": 4.631202762478185,
+      "hf_energy_ratio_median": 0.011020690337299334,
+      "hf_energy_ratio_mean": 0.011009798823376002
+    },
+    {
+      "sol": 59,
+      "coverage_pct": 8.6,
+      "n_frames_lonlat": 89,
+      "patches_attempted": 6,
+      "patches_with_residual": 0,
+      "tie_residuals_m": [],
+      "hf_energy_ratios": [],
+      "phase_corr_peaks": [],
+      "lon_bounds": [
+        77.44839034699646,
+        77.45467282841386
+      ],
+      "lat_bounds": [
+        18.4443181474564,
+        18.44859335426165
+      ]
+    },
+    {
+      "sol": 78,
+      "coverage_pct": 8.5,
+      "n_frames_lonlat": 92,
+      "patches_attempted": 6,
+      "patches_with_residual": 6,
+      "tie_residuals_m": [
+        2.23606797749979,
+        3.0,
+        3.1622776601683795,
+        3.0,
+        3.1622776601683795,
+        3.1622776601683795
+      ],
+      "hf_energy_ratios": [
+        0.01253195815574873,
+        0.017978154506942495,
+        0.015520758144743857,
+        0.011698206156993608,
+        0.011209701162746754,
+        0.011447232573424775
+      ],
+      "phase_corr_peaks": [
+        0.27226948738098145,
+        0.23754458129405975,
+        0.3063669502735138,
+        0.262079119682312,
+        0.23127463459968567,
+        0.32766616344451904
+      ],
+      "lon_bounds": [
+        77.44651769672112,
+        77.4507830843052
+      ],
+      "lat_bounds": [
+        18.441185545446174,
+        18.44698914992958
+      ],
+      "tie_residual_median_m": 3.08113883008419,
+      "tie_residual_p90_m": 3.1622776601683795,
+      "hf_energy_ratio_median": 0.012115082156371169,
+      "hf_energy_ratio_mean": 0.013397668450100037
+    }
+  ],
+  "honesty_note": "BEV resampling to the HiRISE patch grid uses simple bilinear zoom from a central crop of the BEV PNG, NOT a full geo-aligned resampling per frame_*_lonlat.npz. This phase-correlation residual measures aggregate BEV-vs-HiRISE alignment up to the BEV PNG's center-of-image projection. A fully georeferenced reprojection (using lon/lat grids per pixel) would be tighter; this metric is a fast Phase-0 sanity check."
+}
