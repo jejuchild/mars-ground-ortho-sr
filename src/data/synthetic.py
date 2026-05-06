@@ -67,7 +67,8 @@ def make_stereo_scene(
     left = _texture(height, width, rng)
     right = np.zeros_like(left)
     yy, xx = np.mgrid[0:height, 0:width]
-    src_x = xx - disparity
+    # OpenCV convention: disparity = x_left - x_right, so right[y, x] = left[y, x + disparity]
+    src_x = xx + disparity
     x0 = np.floor(src_x).astype(np.int64)
     x1 = x0 + 1
     w1 = src_x - x0
