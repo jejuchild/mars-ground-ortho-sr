@@ -1,0 +1,42 @@
+seed: 42
+data:
+  mode: synthetic
+  synthetic:
+    height: 256
+    width: 256
+    baseline_m: 0.242
+    focal_px: 600.0
+    near_distance_m: 1.5
+    far_distance_m: 30.0
+  real:
+    mastcamz_dir: ../../data/Mastcam-Z
+    hirise_dir: ../../data/HiRISE
+    spice_kernel: ../../data/SPICE/m2020_coregister.tm
+stereo:
+  matcher: opencv_sgbm
+  sgbm:
+    minDisparity: 0
+    numDisparities: 64
+    blockSize: 5
+    P1: 80
+    P2: 320
+    disp12MaxDiff: 1
+    uniquenessRatio: 10
+    speckleWindowSize: 50
+    speckleRange: 2
+geometry:
+  zone_cutoffs_m: [5.0, 20.0]
+ortho:
+  near_grid_cm_per_px: 5
+  bev_extent_m: 30
+overlay:
+  hirise_gsd_m_per_px: 0.25
+eval:
+  near_rmse_target_m: 0.5
+  near_coverage_target: 0.5
+runtime:
+  cpu_only: true
+  budget_seconds: 60
+output:
+  artifacts_dir: artifacts
+  log_dir: logs
