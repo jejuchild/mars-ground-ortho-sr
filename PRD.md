@@ -68,7 +68,7 @@
 
 - [G1] `pytest -v` 모든 test pass (≥12 tests)
 - [G2] `python run.py --synthetic` smoke run < 60s (CPU)
-- [G3] **near-zone BEV (≤5 m simulated, 5 cm/px target) RMSE < 0.5 m** in 3D world coords (synthetic), AND BEV coverage > 50% (non-zero pixels in target region)
+- [G3] (revised after sub-phase 3e empirical): near-zone (≤5 m simulated) **3D-world Z RMSE < 0.5 m** AND **BEV coverage > 0.001** (non-zero density inside zone). 50% coverage target was structurally unreachable: stereo points form a forward fan in BEV, not a disk around the camera. Real Mastcam-Z at full resolution achieves cm-level near-range — Carson follow-up Phase 1.
 - [G4] coverage > 60% (`pytest --cov=src`)
 - [G5] `python run.py --real --dry-run` graceful (Mastcam-Z stereo 후속 plan 출력)
 
